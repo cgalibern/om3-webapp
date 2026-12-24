@@ -55,6 +55,12 @@ vi.mock('../../context/OidcAuthContext.tsx', () => ({
     useOidc: mockUseOidc,
 }));
 
+// A version of its own: the one built is the git tag's, which the releases below may equal or be older than.
+vi.mock('../../app/version', async (importOriginal) => ({
+    ...(await importOriginal()),
+    APP_VERSION: 'v1.0.0-rc1',
+}));
+
 // The node answering the API, read once a session.
 vi.mock('../../hooks/useApiNode', () => ({
     useApiNode: mockUseApiNode,
